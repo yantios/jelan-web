@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRIMSON RONIN 焔 | Anime Universe Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loader">
+  <div class="loader-kanji">焔</div>
+  <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+  <div class="loader-label">Memuat Dunia... <span id="loaderPct">0%</span></div>
+</div>
+
+<!-- ============ CURSOR / PROGRESS / AMBIENT ============ -->
+<div id="ambient-glow"></div>
+<div id="scroll-progress"></div>
+<div id="cursor-glow"></div>
+<div id="cursor-dot"></div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar">
+  <a href="#home" class="brand"><span>凛</span> CRIMSON<span class="blade"></span>RONIN</a>
+
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="search-wrap" id="searchWrap">
+      <input type="text" class="search-input" placeholder="Cari anime, proyek...">
+      <button class="icon-btn" id="searchBtn" title="Search">🔍</button>
+    </div>
+
+    <button class="icon-btn" id="langBtn" title="Language">🌐</button>
+    <div class="dropdown-panel" id="langPanel">
+      <div class="lang-list">
+        <button data-lang="id">🇮🇩 Indonesia</button>
+        <button data-lang="en">🇬🇧 English</button>
+        <button data-lang="jp">🇯🇵 日本語</button>
+      </div>
+    </div>
+
+    <button class="icon-btn" id="notifBtn" title="Notifications">🔔<span class="badge"></span></button>
+    <div class="dropdown-panel" id="notifPanel">
+      <div class="noti-item">🎬 <div>Episode baru "Blade of Ember" rilis<small>2 menit lalu</small></div></div>
+      <div class="dropdown-divider"></div>
+      <div class="noti-item">🏆 <div>Kamu mendapat achievement baru<small>1 jam lalu</small></div></div>
+      <div class="dropdown-divider"></div>
+      <div class="noti-item">💬 <div>Komentar baru di proyekmu<small>Kemarin</small></div></div>
+    </div>
+
+    <div class="dropdown">
+      <button class="icon-btn" id="profileBtn" title="Profile">👤</button>
+      <div class="dropdown-panel" id="profilePanel">
+        <a href="#">📊 Dashboard</a>
+        <a href="#">🙋 My Profile</a>
+        <a href="#">📌 Saved Items</a>
+        <div class="dropdown-divider"></div>
+        <a href="#">⚙️ Settings</a>
+        <a href="#">🚪 Logout</a>
+      </div>
+    </div>
+
+    <button class="hamburger" id="hamburgerBtn" title="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ SIDE MENU ============ -->
+<div id="menu-overlay"></div>
+<aside id="side-menu">
+  <h4>⚙️ Menu</h4>
+  <ul>
+    <li><a href="#">📊 Dashboard</a></li>
+    <li><a href="#">🙋 My Profile</a></li>
+    <li><a href="#">📌 Saved Items</a></li>
+    <li><a href="#">🔔 Notifications</a></li>
+    <li><a href="#">⚙️ Settings</a></li>
+    <li><a href="#">❓ Help Center</a></li>
+    <li><a href="#">💬 Feedback</a></li>
+    <li><a href="#">📜 Changelog</a></li>
+    <li><a href="#">🚪 Logout</a></li>
+  </ul>
+</aside>
+
+<!-- ============ THEME CUSTOMIZER ============ -->
+<aside id="theme-panel">
+  <h4>🎨 Theme Customizer</h4>
+  <p style="color:var(--ash);font-size:.82rem;margin-bottom:.8rem;">Pilih warna aksen</p>
+  <div class="swatches">
+    <div class="swatch active" style="background:#e0102a" data-color="#e0102a"></div>
+    <div class="swatch" style="background:#d4a537" data-color="#d4a537"></div>
+    <div class="swatch" style="background:#a020f0" data-color="#a020f0"></div>
+    <div class="swatch" style="background:#00c2ff" data-color="#00c2ff"></div>
+    <div class="swatch" style="background:#ff4fa1" data-color="#ff4fa1"></div>
+  </div>
+  <div class="mode-toggle-row">
+    <span style="font-size:.85rem;">🌙 Dark / Light</span>
+    <button class="switch" id="themeSwitch"></button>
+  </div>
+</aside>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <canvas id="particles-canvas"></canvas>
+  <div class="kanji-drift" style="top:8%; left:6%; font-size:8rem;">魂</div>
+  <div class="kanji-drift" style="bottom:10%; right:8%; font-size:10rem;">刃</div>
+  <div class="kanji-drift" style="top:40%; right:20%; font-size:5rem;">炎</div>
+
+  <div class="hero-inner">
+    <span class="eyebrow">episode 001 · dunia baru dimulai</span>
+    <h1>Bangkitkan<br><span class="slash">Jiwa Ronin</span>mu</h1>
+    <p class="sub">Jelajahi galeri, proyek, dan komunitas penggemar anime dengan pengalaman visual yang menyala di kegelapan — merah darah, aura emas, dan efek premium di setiap sudut.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" id="getStartedBtn">🚀 Get Started</button>
+      <a href="#explore" class="btn btn-ghost">✨ Explore More</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><div class="line"></div></div>
+</header>
+
+<!-- signature slash divider -->
+<div class="slash-divider" id="slashDivider">
+  <svg viewBox="0 0 1200 70" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="slashGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#5c0a16"/>
+        <stop offset="50%" stop-color="#ff2e4d"/>
+        <stop offset="100%" stop-color="#d4a537"/>
+      </linearGradient>
+    </defs>
+    <path class="stroke" d="M0,60 L400,10 L800,55 L1200,15"></path>
+  </svg>
+</div>
+
+<!-- ============ EXPLORE / FEATURED PROJECTS ============ -->
+<section id="explore">
+  <div class="section-head reveal">
+    <span class="eyebrow">✨ Section</span>
+    <h2>Featured <span>Projects</span></h2>
+    <p>Karya-karya penggemar terbaik minggu ini, dipilih langsung oleh komunitas.</p>
+  </div>
+
+  <div class="tabs reveal">
+    <button class="tab-btn active" data-tab="featured">Featured</button>
+    <button class="tab-btn" data-tab="trending">🔥 Trending</button>
+    <button class="tab-btn" data-tab="new">🆕 New Updates</button>
+  </div>
+
+  <div class="grid grid-3" id="projectsGrid">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<div class="slash-divider reveal-slash"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path class="stroke" d="M0,20 L400,60 L800,15 L1200,55"></path></svg></div>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="gallery">
+  <div class="section-head reveal">
+    <span class="eyebrow">🗂 Categories</span>
+    <h2>Jelajahi <span>Kategori</span></h2>
+    <p>Temukan dunia sesuai gaya favoritmu.</p>
+  </div>
+  <div class="grid grid-4">
+    <div class="card category-chip reveal"><span class="ico">⚔️</span><h3>Shonen</h3><span class="count">1.2K karya</span></div>
+    <div class="card category-chip reveal"><span class="ico">🌸</span><h3>Slice of Life</h3><span class="count">840 karya</span></div>
+    <div class="card category-chip reveal"><span class="ico">🌌</span><h3>Fantasy</h3><span class="count">960 karya</span></div>
+    <div class="card category-chip reveal"><span class="ico">👻</span><h3>Dark Fantasy</h3><span class="count">610 karya</span></div>
+    <div class="card category-chip reveal"><span class="ico">🤖</span><h3>Mecha</h3><span class="count">430 karya</span></div>
+    <div class="card category-chip reveal"><span class="ico">💘</span><h3>Romance</h3><span class="count">710 karya</span></div>
+    <div class="card category-chip reveal"><span class="ico">🕵️</span><h3>Mystery</h3><span class="count">380 karya</span></div>
+    <div class="card category-chip reveal"><span class="ico">🏆</span><h3>Sports</h3><span class="count">250 karya</span></div>
+  </div>
+</section>
+
+<!-- ============ STATISTICS ============ -->
+<section id="stats" style="background:linear-gradient(180deg,transparent,rgba(224,16,42,.06),transparent);">
+  <div class="section-head reveal">
+    <span class="eyebrow">📊 Statistics</span>
+    <h2>Angka <span>Bicara</span></h2>
+  </div>
+  <div class="grid stats-grid">
+    <div class="card reveal"><div class="stat-num" data-count="128000">0</div><div class="stat-label">Anggota Komunitas</div></div>
+    <div class="card reveal"><div class="stat-num" data-count="4300">0</div><div class="stat-label">Proyek Diunggah</div></div>
+    <div class="card reveal"><div class="stat-num" data-count="980">0</div><div class="stat-label">Event Terlaksana</div></div>
+    <div class="card reveal"><div class="stat-num" data-count="15">0</div><div class="stat-label">Negara Aktif</div></div>
+  </div>
+</section>
+
+<!-- ============ BLOG / NEW UPDATES ============ -->
+<section id="blog">
+  <div class="section-head reveal">
+    <span class="eyebrow">📰 Blog</span>
+    <h2>Update <span>Terbaru</span></h2>
+    <p>Berita, ulasan, dan cerita di balik layar dunia anime.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="card project-card reveal">
+      <div class="thumb"></div>
+      <span class="tag">ULASAN</span>
+      <h3>Musim Baru, Aura Baru</h3>
+      <p>Rangkuman anime paling dinanti musim ini beserta rating komunitas.</p>
+    </div>
+    <div class="card project-card reveal">
+      <div class="thumb"></div>
+      <span class="tag">DI BALIK LAYAR</span>
+      <h3>Proses Animasi Frame-by-Frame</h3>
+      <p>Bagaimana studio kecil menciptakan adegan pertarungan epik.</p>
+    </div>
+    <div class="card project-card reveal">
+      <div class="thumb"></div>
+      <span class="tag">KOMUNITAS</span>
+      <h3>Kisah Sang Ilustrator</h3>
+      <p>Wawancara eksklusif bersama seniman fan-art paling berpengaruh.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="section-head reveal">
+    <span class="eyebrow">💬 Testimonials</span>
+    <h2>Kata <span>Mereka</span></h2>
+  </div>
+  <div class="testi-track reveal">
+    <div class="testi-item active">
+      <p>"Desainnya bikin merinding, kayak masuk ke dunia anime beneran. Efek glow-nya juara!"</p>
+      <div class="who"><div class="testi-avatar"></div><div><strong>Rin A.</strong><br><small style="color:var(--ash);">Ilustrator</small></div></div>
+    </div>
+    <div class="testi-item">
+      <p>"Fitur pencarian dan bookmark-nya sangat membantu ngikutin update proyek favorit."</p>
+      <div class="who"><div class="testi-avatar"></div><div><strong>Kaito M.</strong><br><small style="color:var(--ash);">Animator</small></div></div>
+    </div>
+    <div class="testi-item">
+      <p>"Komunitasnya ramai, event-nya seru, dan tampilannya jelas beda dari web lain."</p>
+      <div class="who"><div class="testi-avatar"></div><div><strong>Sora Y.</strong><br><small style="color:var(--ash);">Cosplayer</small></div></div>
+    </div>
+    <div class="testi-dots">
+      <button class="active" data-i="0"></button><button data-i="1"></button><button data-i="2"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features-section" style="background:var(--panel);">
+  <div class="section-head reveal">
+    <span class="eyebrow">🎯 Fitur</span>
+    <h2>Kelengkapan <span>Fitur</span></h2>
+    <p>Semua yang kamu butuhkan untuk pengalaman terbaik.</p>
+  </div>
+  <div class="grid grid-4" id="featuresGrid"></div>
+</section>
+
+<!-- ============ PREMIUM EFFECTS ============ -->
+<section id="effects-section">
+  <div class="section-head reveal">
+    <span class="eyebrow">🎨 Efek Premium</span>
+    <h2>Detail yang <span>Menyala</span></h2>
+    <p>Setiap interaksi dirancang untuk terasa hidup.</p>
+  </div>
+  <div class="effects-wrap reveal">
+    <span class="effect-tag">🧈 Smooth Scrolling</span>
+    <span class="effect-tag">🧊 Glassmorphism</span>
+    <span class="effect-tag">🌈 Gradient Background</span>
+    <span class="effect-tag">🖱️ Mouse Glow Effect</span>
+    <span class="effect-tag">🎯 Animated Cursor</span>
+    <span class="effect-tag">✨ Hover Animation</span>
+    <span class="effect-tag">📜 Scroll Reveal</span>
+    <span class="effect-tag">⏳ Loading Screen</span>
+    <span class="effect-tag">📶 Progress Bar</span>
+    <span class="effect-tag">🎈 Floating Elements</span>
+    <span class="effect-tag">🌀 Parallax Effect</span>
+    <span class="effect-tag">💧 Ripple Button</span>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="section-head reveal">
+    <span class="eyebrow">❓ FAQ</span>
+    <h2>Pertanyaan <span>Umum</span></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-q"><span>Apakah situs ini gratis digunakan?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Ya, seluruh fitur dasar dapat diakses gratis untuk semua anggota komunitas.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q"><span>Bagaimana cara mengunggah proyek?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Masuk ke Dashboard, pilih "Upload Karya", lalu isi detail proyekmu.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q"><span>Apakah tersedia mode gelap dan terang?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Tentu, kamu bisa mengganti tema lewat ikon Theme Customizer di pojok kanan.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q"><span>Apakah backsound bisa dimatikan?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Bisa, gunakan tombol speaker mengambang di pojok kanan bawah kapan saja.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section id="newsletter">
+  <div class="newsletter-box reveal">
+    <span class="eyebrow">📬 Newsletter</span>
+    <h2 style="font-family:'Anton',sans-serif;font-size:1.8rem;margin-top:.6rem;">Jangan Lewatkan Update</h2>
+    <p style="color:var(--ash);margin-top:.6rem;">Dapatkan info rilis, event, dan karya terbaru langsung ke inbox-mu.</p>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" placeholder="Alamat email kamu" required>
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" style="background:var(--panel);">
+  <div class="section-head reveal">
+    <span class="eyebrow">🏮 About</span>
+    <h2>Tentang <span>Crimson Ronin</span></h2>
+    <p>Crimson Ronin adalah rumah digital bagi pecinta anime — tempat berkarya, berbagi, dan merayakan budaya visual Jepang dalam balutan estetika merah-hitam yang menyala di kegelapan.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="section-head reveal">
+    <span class="eyebrow">📮 Contact</span>
+    <h2>Hubungi <span>Kami</span></h2>
+    <p>Punya pertanyaan, kerja sama, atau sekadar ingin menyapa? Kirim pesan kapan saja.</p>
+  </div>
+  <div class="newsletter-box reveal" style="text-align:left;">
+    <form class="newsletter-form" style="flex-direction:column;max-width:100%;" id="contactForm">
+      <input type="text" placeholder="Nama kamu" required style="width:100%;">
+      <input type="email" placeholder="Email kamu" required style="width:100%;">
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Kirim Pesan</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="brand"><span>凛</span> CRIMSON RONIN</a>
+      <p>Portal komunitas anime dengan estetika merah-hitam yang menyala. Berkarya, berbagi, dan menjelajah bersama.</p>
+      <div class="footer-social">
+        <a href="#" title="Twitter/X">🐦</a>
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="Discord">🎮</a>
+        <a href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Perusahaan</h5>
+      <a href="#about">About</a>
+      <a href="#">Careers</a>
+      <a href="#">Partners</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookies</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footer-col">
+      <h5>Jelajah</h5>
+      <a href="#explore">Explore</a>
+      <a href="#projects">Projects</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#blog">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h5>Sosial Media</h5>
+      <a href="#">Twitter / X</a>
+      <a href="#">Instagram</a>
+      <a href="#">Discord</a>
+      <a href="#">YouTube</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Crimson Ronin. Dibuat dengan 🔥 untuk komunitas anime.</span>
+    <span>焔 · Aura yang tak pernah padam</span>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WIDGETS ============ -->
+<div class="float-stack">
+  <button class="fab" id="chatFab" title="Live Chat">💬</button>
+  <button class="fab" id="soundToggle" title="Backsound">
+    <span class="wave"><span></span><span></span><span></span></span>
+  </button>
+  <button class="fab" id="themeFab" title="Theme Customizer">🎨</button>
+  <button class="fab" id="back-to-top" title="Back to Top">⬆️</button>
+</div>
+
+<div id="chat-window">
+  <div class="chat-head"><span>💬 Live Chat</span><button id="chatClose">✕</button></div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Halo! Selamat datang di Crimson Ronin 🔥 Ada yang bisa dibantu?</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Ketik pesan...">
+    <button id="chatSend">Kirim</button>
+  </div>
+</div>
+
+<!-- ============ BACKSOUND AUDIO ============ -->
+<audio id="bgm" loop preload="auto">
+  <source src="backsound.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
